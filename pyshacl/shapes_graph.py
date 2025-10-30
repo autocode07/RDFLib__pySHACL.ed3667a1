@@ -134,15 +134,6 @@ class ShapesGraph(object):
 
     def remove_shacl_function(self, uri, function):
         uri = str(uri)
-        try:
-            f, _ = self.get_shacl_function(uri)
-            if f != function:
-                warnings.warn(
-                    Warning("Cannot remove a different function than what was registered for {}.".format(uri))
-                )
-                return
-        except KeyError:
-            return  # Not registered
         del self._shacl_functions[uri]
 
     def add_shacl_target_type(self, uri: Union[str, 'RDFNode'], tt):
